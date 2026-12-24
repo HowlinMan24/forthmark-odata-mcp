@@ -30,7 +30,7 @@ Rules:
 | Version | Tools to add |
 |---|---|
 | Connector (Part 1) | `GetSuppliers`, `GetSupplierAddress`, `GetPurchaseOrders`, `GetSalesOrders` from the "SAP S4HANA Demo" connector |
-| MCP server (Part 2) | `search_suppliers`, `get_purchase_orders`, `get_sales_orders` from the sap-odata-mcp server |
+| MCP server (Part 2) | `search_suppliers`, `get_purchase_orders`, `get_sales_orders` from the forthmark-odata-mcp server |
 
 Settings: generative orchestration ON. For the demo the tools use the maker's connection.
 In a real company each user signs in with their own account (see [production notes](../docs/production-notes.md)).

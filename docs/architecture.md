@@ -15,7 +15,7 @@ flowchart LR
 flowchart LR
   U[User in Teams] --> A[Copilot Studio agent]
   O[Other MCP clients<br/>Claude, VS Code] --> M
-  A -->|MCP over HTTPS<br/>x-api-key| M[sap-odata-mcp<br/>read-only, input checks, logs]
+  A -->|MCP over HTTPS<br/>x-api-key| M[forthmark-odata-mcp<br/>read-only, input checks, logs]
   M -->|HTTPS GET, OData v2| S[(SAP S/4HANA)]
 ```
 

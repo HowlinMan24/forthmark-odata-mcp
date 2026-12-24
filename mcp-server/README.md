@@ -1,4 +1,4 @@
-# sap-odata-mcp
+# forthmark-odata-mcp
 
 A small [Model Context Protocol](https://modelcontextprotocol.io) server for SAP S/4HANA OData APIs. Read-only by default, with one opt-in write tool.
 It works with Copilot Studio, Claude, VS Code and any other MCP client.
@@ -58,8 +58,8 @@ npm run typecheck
 
 ## Deploy (demo)
 ```bash
-docker build -t sap-odata-mcp .
-docker run -p 3000:3000 --env-file .env sap-odata-mcp
+docker build -t forthmark-odata-mcp .
+docker run -p 3000:3000 --env-file .env forthmark-odata-mcp
 ```
 Copilot Studio needs a public HTTPS URL:
 - for a quick test, use a tunnel (`devtunnel host -p 3000` or `cloudflared tunnel --url http://localhost:3000`) and turn it off afterwards;

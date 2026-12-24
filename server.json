@@ -1,0 +1,65 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.HowlinMan24/forthmark-odata-mcp",
+  "title": "Forthmark OData MCP",
+  "description": "Read-only MCP server for SAP S/4HANA OData: look up, query and chart the datasets you allow.",
+  "repository": {
+    "url": "https://github.com/HowlinMan24/forthmark-odata-mcp",
+    "source": "github",
+    "subfolder": "mcp-server"
+  },
+  "websiteUrl": "https://forthmarksystems.com",
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/howlinman24/forthmark-odata-mcp:0.3.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp",
+        "headers": [
+          {
+            "name": "x-api-key",
+            "description": "The same value as MCP_API_KEY",
+            "isRequired": true,
+            "isSecret": true
+          }
+        ]
+      },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "-p",
+          "description": "Publish the server's port on this machine",
+          "value": "3000:3000",
+          "isRequired": true
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "SAP_API_KEY",
+          "description": "API key for the SAP Business Accelerator Hub sandbox, or for your own SAP gateway",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "MCP_API_KEY",
+          "description": "Callers must send this value in the x-api-key header. Make it long and random",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "SAP_BASE_URL",
+          "description": "Base URL of the SAP OData services",
+          "default": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap"
+        },
+        {
+          "name": "ALLOW_WRITES",
+          "description": "true adds the one write demo tool, which asks for a confirmation first",
+          "default": "false"
+        }
+      ]
+    }
+  ]
+}

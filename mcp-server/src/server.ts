@@ -84,7 +84,7 @@ export function createMcpServer(
   write?: WriteOptions,
   opts: { catalog?: Catalog; toolset?: Toolset } = {},
 ): McpServer {
-  const server = new McpServer({ name: "sap-odata-mcp", version: "0.2.0" });
+  const server = new McpServer({ name: "forthmark-odata-mcp", version: "0.3.0" });
   const toolset = opts.toolset ?? (opts.catalog ? "generic" : "fixed");
   const catalog = opts.catalog;
 

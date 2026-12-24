@@ -1,5 +1,5 @@
 {
-  "name": "sap-odata-mcp",
+  "name": "forthmark-odata-mcp",
   "version": "0.3.0",
   "description": "MCP server for SAP S/4HANA OData APIs: read tools, plus one opt-in write tool (preview + confirm).",
   "type": "module",

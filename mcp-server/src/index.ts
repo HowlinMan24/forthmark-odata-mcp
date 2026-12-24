@@ -15,7 +15,7 @@ const catalog = cfg.toolset === "fixed" ? undefined : loadCatalog(cfg.catalogPat
 const app = createApp({ sap, mcpApiKey: cfg.mcpApiKey, write, catalog, toolset: cfg.toolset, rateLimitPerMinute: cfg.rateLimitPerMinute });
 
 app.listen(cfg.port, () => {
-  console.log(`sap-odata-mcp listening on http://localhost:${cfg.port}/mcp (SAP: ${new URL(cfg.sapBaseUrl).host})`);
+  console.log(`forthmark-odata-mcp listening on http://localhost:${cfg.port}/mcp (SAP: ${new URL(cfg.sapBaseUrl).host})`);
   console.log(catalog ? `Catalog: ${catalog.datasets.length} datasets (${catalog.datasets.map((d) => d.id).join(", ")}). Tools: ${cfg.toolset}.` : "Fixed tools only.");
   console.log(write ? "Writes ON: change_po_delivery_date is available (preview + confirm)." : "Read-only: no write tools.");
   if (!cfg.mcpApiKey) console.warn("WARNING: no MCP_API_KEY set. Anyone who can reach this port can call it.");

@@ -18,7 +18,7 @@ There are two ways to connect the agent to SAP. This repo has both:
 
 | | Part 1: Custom connector | Part 2: MCP server |
 |---|---|---|
-| What | A Power Platform connector, ready to import | `sap-odata-mcp`, a TypeScript MCP server |
+| What | A Power Platform connector, ready to import | `forthmark-odata-mcp`, a TypeScript MCP server |
 | Folder | [`connector/`](connector/) | [`mcp-server/`](mcp-server/) |
 | Best for | Fast start, no hosting | Any question over the catalogued data, input checks, logging, tests, works with any MCP client (Claude, VS Code) |
 
@@ -64,6 +64,17 @@ docs/        architecture, setup, production notes, charts, write demo
 - **No secrets in the repo.** Keys live in `.env` (git-ignored) or in the connector connection.
 
 Moving to a real system? Read [docs/production-notes.md](docs/production-notes.md). It covers per-user access, on-prem SAP, data protection, testing and cost.
+
+## SAP's API rules
+SAP has rules for AI agents that call its APIs. Read them first.
+
+When we read the API Policy it was at version 4.2026a. It's two pages. Section 2.2.2 says that an AI system which plans or picks its own API calls has to go through a path SAP endorses, and SAP's FAQ (version 1.3, June 2026, question 35) names the MCP Gateway on SAP Integration Suite as one of those paths. In this server the model picks the tool and the filters. So the rule covers it.
+
+Question 56 of that FAQ says a custom MCP server may be used if it follows the policy, which means a sign-in check on every connection, SAP's rate limits and published APIs only, and questions 52 and 55 add that you, the customer, are responsible. SAP won't review a third-party tool for you.
+
+We built and tested this against SAP's public sandbox on 11 December 2026, and that's all we've tested it against. For your own system, ask whoever owns your SAP contract. Get the answer in writing. We can't tell you what your contract allows, and we don't say this server is allowed on it.
+
+The policy itself: [API_Policy_latest.pdf](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf).
 
 ## Data
 This demo uses SAP's public **SAP Business Accelerator Hub sandbox**, with "Contoso Manufacturing" as a made-up company. There is no customer data in this repo. The test fixtures are made up and only have the same shape as SAP's answers.
