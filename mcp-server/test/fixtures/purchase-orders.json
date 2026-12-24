@@ -1,0 +1,4 @@
+{"d":{"results":[
+ {"PurchaseOrder":"4500000010","Supplier":"17300001","PurchaseOrderDate":"/Date(1700006400000)/","CompanyCode":"1710","DocumentCurrency":"USD","PurchaseOrderType":"NB"},
+ {"PurchaseOrder":"4500000009","Supplier":"17300001","PurchaseOrderDate":"/Date(1699920000000)/","CompanyCode":"1710","DocumentCurrency":"USD","PurchaseOrderType":"NB"}
+]}}

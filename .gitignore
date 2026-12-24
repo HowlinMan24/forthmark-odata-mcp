@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+# Real sandbox answers stay local (fetched with your key)
+samples/
+*.log
+.DS_Store
+
+# SAP $metadata cache (npm run catalog:build)
+.cache/
+mcp-server/demo-out/

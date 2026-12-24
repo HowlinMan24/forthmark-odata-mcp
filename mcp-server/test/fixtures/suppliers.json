@@ -1,0 +1,4 @@
+{"d":{"results":[
+ {"__metadata":{"id":"x","type":"API_BUSINESS_PARTNER.A_SupplierType"},"Supplier":"17300001","SupplierName":"Domestic US Supplier 1","to_SupplierCompany":{"__deferred":{"uri":"x"}}},
+ {"__metadata":{"id":"y"},"Supplier":"17300002","SupplierName":"Domestic US Supplier 2"}
+]}}

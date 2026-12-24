@@ -1,0 +1,41 @@
+{
+  "name": "sap-odata-mcp",
+  "version": "0.3.0",
+  "description": "MCP server for SAP S/4HANA OData APIs: read tools, plus one opt-in write tool (preview + confirm).",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "mock-sap": "tsx src/mock/run.ts",
+    "demo:write": "tsx src/mock/demo.ts",
+    "catalog:build": "tsx --env-file-if-exists=.env src/catalog/cli.ts build",
+    "catalog:discover": "tsx --env-file-if-exists=.env src/catalog/cli.ts discover",
+    "eval:live": "tsx --env-file-if-exists=.env src/eval/live.ts",
+    "demo:generic": "tsx --env-file-if-exists=.env src/eval/demo.ts",
+    "demo:charts": "tsx --env-file-if-exists=.env src/eval/charts.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "express": "^5.3.0",
+    "vega": "^6.4.0",
+    "vega-lite": "^6.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

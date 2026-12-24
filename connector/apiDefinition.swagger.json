@@ -1,0 +1,382 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "SAP S4HANA Demo",
+    "description": "Read-only connector to SAP S/4HANA Cloud standard OData APIs (SAP Business Accelerator Hub sandbox). Suppliers, supplier addresses, purchase orders and sales orders. GET only.",
+    "version": "1.0"
+  },
+  "host": "sandbox.api.sap.com",
+  "basePath": "/s4hanacloud/sap/opu/odata/sap",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "API Key": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "APIKey"
+    }
+  },
+  "security": [
+    {
+      "API Key": []
+    }
+  ],
+  "parameters": {
+    "accept": {
+      "name": "Accept",
+      "in": "header",
+      "type": "string",
+      "required": true,
+      "default": "application/json",
+      "x-ms-visibility": "internal",
+      "x-ms-summary": "Accept"
+    },
+    "top": {
+      "name": "$top",
+      "in": "query",
+      "type": "integer",
+      "required": false,
+      "default": 10,
+      "x-ms-summary": "Max results",
+      "description": "How many rows to return. Default 10, use at most 50."
+    }
+  },
+  "paths": {
+    "/API_BUSINESS_PARTNER/A_Supplier": {
+      "get": {
+        "operationId": "GetSuppliers",
+        "summary": "Find suppliers by name or ID",
+        "description": "Look up suppliers in SAP by name or supplier ID. Use this FIRST when the user gives a supplier name, to get the supplier ID needed by GetPurchaseOrders and GetSupplierAddress. Name filter example: substringof('Domestic',SupplierName). ID filter example: Supplier eq '17300001'.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/accept"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "x-ms-summary": "Filter",
+            "description": "OData v2 filter. By name: substringof('NAME',SupplierName). By ID: Supplier eq 'ID'."
+          },
+          {
+            "$ref": "#/parameters/top"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "default": "Supplier,SupplierName",
+            "x-ms-visibility": "internal",
+            "x-ms-summary": "Fields"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suppliers",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "d": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Supplier": {
+                            "type": "string",
+                            "description": "Supplier ID",
+                            "x-ms-summary": "Supplier ID"
+                          },
+                          "SupplierName": {
+                            "type": "string",
+                            "description": "Supplier name",
+                            "x-ms-summary": "Supplier name"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API_BUSINESS_PARTNER/A_BusinessPartnerAddress": {
+      "get": {
+        "operationId": "GetSupplierAddress",
+        "summary": "Get a supplier's country and city",
+        "description": "Get the country and city of a supplier or customer by its ID (business partner). Filter example: BusinessPartner eq '17300001'.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/accept"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "x-ms-summary": "Filter",
+            "description": "BusinessPartner eq 'ID'"
+          },
+          {
+            "$ref": "#/parameters/top"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "default": "BusinessPartner,Country,CityName",
+            "x-ms-visibility": "internal",
+            "x-ms-summary": "Fields"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Addresses",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "d": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "BusinessPartner": {
+                            "type": "string",
+                            "x-ms-summary": "Business partner ID"
+                          },
+                          "Country": {
+                            "type": "string",
+                            "x-ms-summary": "Country code"
+                          },
+                          "CityName": {
+                            "type": "string",
+                            "x-ms-summary": "City"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API_PURCHASEORDER_PROCESS_SRV/A_PurchaseOrder": {
+      "get": {
+        "operationId": "GetPurchaseOrders",
+        "summary": "Get purchase orders",
+        "description": "Get purchase orders from SAP, newest first. Optional filter by supplier ID, e.g. Supplier eq '17300001'. Returns order number, supplier ID, order date, company code, currency and order type.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/accept"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "x-ms-summary": "Filter",
+            "description": "OData v2 filter, e.g. Supplier eq 'ID'."
+          },
+          {
+            "$ref": "#/parameters/top"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "default": "PurchaseOrderDate desc",
+            "x-ms-visibility": "advanced",
+            "x-ms-summary": "Order by"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "default": "PurchaseOrder,Supplier,PurchaseOrderDate,CompanyCode,DocumentCurrency,PurchaseOrderType",
+            "x-ms-visibility": "internal",
+            "x-ms-summary": "Fields"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Purchase orders",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "d": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "PurchaseOrder": {
+                            "type": "string",
+                            "x-ms-summary": "Purchase order"
+                          },
+                          "Supplier": {
+                            "type": "string",
+                            "x-ms-summary": "Supplier ID"
+                          },
+                          "PurchaseOrderDate": {
+                            "type": "string",
+                            "description": "OData date, e.g. /Date(1700006400000)/ (milliseconds since 1970)",
+                            "x-ms-summary": "Order date"
+                          },
+                          "CompanyCode": {
+                            "type": "string",
+                            "x-ms-summary": "Company code"
+                          },
+                          "DocumentCurrency": {
+                            "type": "string",
+                            "x-ms-summary": "Currency"
+                          },
+                          "PurchaseOrderType": {
+                            "type": "string",
+                            "x-ms-summary": "Order type"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API_SALES_ORDER_SRV/A_SalesOrder": {
+      "get": {
+        "operationId": "GetSalesOrders",
+        "summary": "Get sales orders and status",
+        "description": "Get sales orders and their status from SAP. Filter by sales order number (SalesOrder eq '1') or customer (SoldToParty eq 'ID'). Status codes: A = open, B = in progress, C = completed.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/accept"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "x-ms-summary": "Filter",
+            "description": "OData v2 filter, e.g. SalesOrder eq '1' or SoldToParty eq 'ID'."
+          },
+          {
+            "$ref": "#/parameters/top"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "default": "SalesOrderDate desc",
+            "x-ms-visibility": "advanced",
+            "x-ms-summary": "Order by"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "default": "SalesOrder,SoldToParty,SalesOrderDate,TotalNetAmount,TransactionCurrency,OverallSDProcessStatus,OverallTotalDeliveryStatus",
+            "x-ms-visibility": "internal",
+            "x-ms-summary": "Fields"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sales orders",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "d": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "SalesOrder": {
+                            "type": "string",
+                            "x-ms-summary": "Sales order"
+                          },
+                          "SoldToParty": {
+                            "type": "string",
+                            "x-ms-summary": "Customer ID"
+                          },
+                          "SalesOrderDate": {
+                            "type": "string",
+                            "description": "OData date, e.g. /Date(1700006400000)/",
+                            "x-ms-summary": "Order date"
+                          },
+                          "TotalNetAmount": {
+                            "type": "string",
+                            "x-ms-summary": "Net amount"
+                          },
+                          "TransactionCurrency": {
+                            "type": "string",
+                            "x-ms-summary": "Currency"
+                          },
+                          "OverallSDProcessStatus": {
+                            "type": "string",
+                            "description": "A = open, B = in progress, C = completed",
+                            "x-ms-summary": "Status"
+                          },
+                          "OverallTotalDeliveryStatus": {
+                            "type": "string",
+                            "description": "A = not delivered, B = partly delivered, C = fully delivered",
+                            "x-ms-summary": "Delivery status"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {},
+  "x-ms-connector-metadata": [
+    {
+      "propertyName": "Website",
+      "propertyValue": "https://forthmarksystems.com"
+    },
+    {
+      "propertyName": "Privacy policy",
+      "propertyValue": "https://forthmarksystems.com"
+    },
+    {
+      "propertyName": "Categories",
+      "propertyValue": "AI;Business Management"
+    }
+  ]
+}

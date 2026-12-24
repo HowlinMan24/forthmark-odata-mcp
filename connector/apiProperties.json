@@ -1,0 +1,41 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "api_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "SAP API Key",
+          "description": "Your SAP Business Accelerator Hub sandbox API key",
+          "tooltip": "api.sap.com, open any API, then Show API Key",
+          "constraints": {
+            "tabIndex": 2,
+            "clearText": false,
+            "required": "true"
+          }
+        }
+      }
+    },
+    "iconBrandColor": "#0A6ED1",
+    "capabilities": [],
+    "publisher": "Forthmark",
+    "stackOwner": "SAP",
+    "policyTemplateInstances": [
+      {
+        "templateId": "setheader",
+        "title": "Ask SAP for uncompressed replies",
+        "parameters": {
+          "x-ms-apimTemplateParameter.name": "Accept-Encoding",
+          "x-ms-apimTemplateParameter.value": "identity",
+          "x-ms-apimTemplateParameter.existsAction": "override",
+          "x-ms-apimTemplate-policySection": "Request"
+        }
+      }
+    ],
+    "scriptOperations": [
+      "GetSuppliers",
+      "GetSupplierAddress",
+      "GetPurchaseOrders",
+      "GetSalesOrders"
+    ]
+  }
+}
