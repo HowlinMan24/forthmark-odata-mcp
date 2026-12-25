@@ -79,6 +79,11 @@ The policy itself: [API_Policy_latest.pdf](https://help.sap.com/doc/sap-api-poli
 ## Data
 This demo uses SAP's public **SAP Business Accelerator Hub sandbox**, with "Contoso Manufacturing" as a made-up company. There is no customer data in this repo. The test fixtures are made up and only have the same shape as SAP's answers.
 
+## Try it on Glama
+The MCP server has a page on Glama: [forthmark-odata-mcp](https://glama.ai/mcp/servers/HowlinMan24/forthmark-odata-mcp). There you can browse its tools and see its quality score before you install anything.
+
+[![HowlinMan24/forthmark-odata-mcp MCP server](https://glama.ai/mcp/servers/HowlinMan24/forthmark-odata-mcp/badges/score.svg)](https://glama.ai/mcp/servers/HowlinMan24/forthmark-odata-mcp)
+
 ## Need this for your SAP system?
 We're Forthmark. We build AI agents, integrations, automation and software for companies on SAP or Business Central: [forthmarksystems.com](https://forthmarksystems.com)
 
