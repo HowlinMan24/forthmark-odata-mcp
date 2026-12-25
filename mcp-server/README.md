@@ -1,4 +1,6 @@
 # forthmark-odata-mcp
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-howlinman24-forthmark-odata-mcp-3fbf88b8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-howlinman24-forthmark-odata-mcp-3fbf88b8)
+
 
 A small [Model Context Protocol](https://modelcontextprotocol.io) server for SAP S/4HANA OData APIs. Read-only by default, with one opt-in write tool.
 It works with Copilot Studio, Claude, VS Code and any other MCP client.
