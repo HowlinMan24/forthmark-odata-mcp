@@ -87,4 +87,6 @@ The MCP server has a page on Glama: [forthmark-odata-mcp](https://glama.ai/mcp/s
 ## Need this for your SAP system?
 We're Forthmark. We build AI agents, integrations, automation and software for companies on SAP or Business Central: [forthmarksystems.com](https://forthmarksystems.com)
 
+Are you an MSP or a Microsoft partner? We build this for your clients under your name: [forthmarksystems.com/partners](https://forthmarksystems.com/partners/)
+
 MIT licence. SAP, S/4HANA, Microsoft, Teams and Copilot Studio are trademarks of their owners. This project is not affiliated with SAP or Microsoft.
